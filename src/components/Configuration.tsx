@@ -109,8 +109,8 @@ export default function Configuration({ config, onChange, onExport, originalDime
     };
 
     return (
-        <div className="h-full flex flex-col gap-6">
-            <div className="bg-gray-900/50 rounded-xl p-6 border border-gray-800 flex-1 overflow-y-auto custom-scrollbar">
+        <div className="h-full flex flex-col bg-gray-900/30">
+            <div className="flex-1 overflow-y-auto custom-scrollbar p-6">
                 <h3 className="text-lg font-semibold text-gray-300 mb-6 flex items-center gap-2">
                     <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4" />
@@ -269,7 +269,7 @@ export default function Configuration({ config, onChange, onExport, originalDime
                                     type="range"
                                     min="0.1"
                                     max="1"
-                                    step="0.05"
+                                    step="0.02"
                                     value={config.compress.quality}
                                     onChange={(e) => handleCompressChange('quality', parseFloat(e.target.value))}
                                     className="w-full h-2 bg-gray-700 rounded-lg appearance-none cursor-pointer accent-blue-500"
@@ -327,15 +327,17 @@ export default function Configuration({ config, onChange, onExport, originalDime
                 </div>
             </div>
 
-            <button
-                onClick={onExport}
-                className="w-full py-4 bg-blue-600 hover:bg-blue-500 text-white rounded-xl font-semibold shadow-lg shadow-blue-900/20 transition-all active:scale-[0.98] flex items-center justify-center gap-2 shrink-0"
-            >
-                <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
-                </svg>
-                {getExportText()}
-            </button>
+            <div className="p-6 border-t border-gray-800 bg-gray-900/50">
+                <button
+                    onClick={onExport}
+                    className="w-full py-4 bg-blue-600 hover:bg-blue-500 text-white rounded-xl font-semibold shadow-lg shadow-blue-900/20 transition-all active:scale-[0.98] flex items-center justify-center gap-2 shrink-0"
+                >
+                    <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+                    </svg>
+                    {getExportText()}
+                </button>
+            </div>
         </div>
     );
 }

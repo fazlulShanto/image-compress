@@ -1,6 +1,7 @@
 import { useState, useEffect, useCallback } from 'react';
 import pica from 'pica';
 import Compressor from 'compressorjs';
+import UPNG from 'upng-js';
 import { type ConfigState } from '../components/Configuration';
 
 const picaInstance = pica();
@@ -68,21 +69,52 @@ export function useImageProcessing(
 
             // 2. Compress if enabled
             if (config.compress.enabled) {
-                await new Promise<void>((resolve, reject) => {
-                    new Compressor(currentFile, {
-                        quality: config.compress.quality,
-                        mimeType: config.compress.mimeType,
-                        checkOrientation: config.compress.checkOrientation,
-                        retainExif: config.compress.retainExif,
-                        success(result) {
-                            currentFile = result as File;
-                            resolve();
-                        },
-                        error(err) {
-                            reject(err);
-                        },
+                // Check if target is PNG (either explicitly set or auto with PNG input)
+                const isPng = config.compress.mimeType === 'image/png' || 
+                             (config.compress.mimeType === 'auto' && currentFile.type === 'image/png');
+
+                if (isPng) {
+                    // Use UPNG for PNGs to get better compression (quantization)
+                    const img = new Image();
+                    await new Promise<void>((resolve, reject) => {
+                        img.onload = () => resolve();
+                        img.onerror = reject;
+                        img.src = URL.createObjectURL(currentFile);
                     });
-                });
+
+                    const canvas = document.createElement('canvas');
+                    canvas.width = img.width;
+                    canvas.height = img.height;
+                    const ctx = canvas.getContext('2d');
+                    if (!ctx) throw new Error('Could not get canvas context');
+                    
+                    ctx.drawImage(img, 0, 0);
+                    const imageData = ctx.getImageData(0, 0, canvas.width, canvas.height);
+                    
+                    // 256 colors for 8-bit PNG (like TinyPNG)
+                    // UPNG.encode expects array of ArrayBuffers (frames), width, height, colors
+                    const pngBuffer = UPNG.encode([imageData.data.buffer], canvas.width, canvas.height, 256);
+                    
+                    currentFile = new File([pngBuffer], currentFile.name, { type: 'image/png' });
+                    URL.revokeObjectURL(img.src);
+                } else {
+                    // Use CompressorJS for others (JPEG, WebP)
+                    await new Promise<void>((resolve, reject) => {
+                        new Compressor(currentFile, {
+                            quality: config.compress.quality,
+                            mimeType: config.compress.mimeType,
+                            checkOrientation: config.compress.checkOrientation,
+                            retainExif: config.compress.retainExif,
+                            success(result) {
+                                currentFile = result as File;
+                                resolve();
+                            },
+                            error(err) {
+                                reject(err);
+                            },
+                        });
+                    });
+                }
             }
 
             setProcessedFile(currentFile);

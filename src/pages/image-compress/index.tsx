@@ -3,6 +3,7 @@ import Dropzone from "../../components/Dropzone";
 import Preview from "../../components/Preview";
 import Configuration, { type ConfigState } from "../../components/Configuration";
 import { useImageProcessing } from "../../hooks/useImageProcessing";
+import { formatSize } from "../../misc/utils";
 
 export default function ImageCompress() {
     const [uploadedFile, setUploadedFile] = useState<File | null>(null);
@@ -67,56 +68,69 @@ export default function ImageCompress() {
     };
 
     return (
-        <main className="min-h-screen bg-gray-950 text-white p-6 font-sans selection:bg-blue-500/30 overflow-hidden">
-            <div className="max-w-7xl mx-auto h-[calc(100vh-3rem)] flex flex-col">
-                <header className="mb-6 flex items-center justify-between shrink-0">
-                    <div>
-                        <h1 className="text-3xl font-bold bg-linear-to-r from-blue-400 to-purple-500 bg-clip-text text-transparent">
-                            Image Utility
-                        </h1>
-                        <p className="text-gray-400 text-sm mt-1">Resize and compress images locally</p>
-                    </div>
-                    {uploadedFile && (
-                        <button 
-                            onClick={() => {
-                                setUploadedFile(null);
-                                setConfig(prev => ({ ...prev, resize: { ...prev.resize, width: 0, height: 0 } }));
-                            }}
-                            className="text-sm text-gray-400 hover:text-white transition-colors"
-                        >
-                            Start Over
-                        </button>
-                    )}
-                </header>
-
-                {!uploadedFile ? (
-                    <div className="flex-1 flex items-center justify-center min-h-0">
+        <main className="h-screen w-screen overflow-hidden bg-gray-950 text-white font-sans selection:bg-blue-500/30">
+            {!uploadedFile ? (
+                <div className="h-full flex flex-col justify-center">
+                    <header className="h-fit p-3 flex items-center justify-between px-6 shrink-0 border-gray-800">
+                        <div className="w-full text-center">
+                            <h1 className="text-4xl h-20 font-bold bg-linear-to-r from-blue-400 to-purple-500 bg-clip-text text-transparent">
+                                Image Resize & Compress
+                            </h1>
+                        </div>
+                    </header>
+                    <div className=" flex items-center justify-center p-6">
                         <div className="w-full max-w-xl">
                             <Dropzone onFileSelect={setUploadedFile} />
                         </div>
                     </div>
-                ) : (
-                    <div className="flex-1 grid grid-cols-1 lg:grid-cols-3 gap-6 h-full min-h-0">
-                        <div className="lg:col-span-2 h-full min-h-0 overflow-hidden">
+                </div>
+            ) : (
+                <div className="flex h-full">
+                    {/* Left Panel - Header + Preview */}
+                    <div className="flex-1 flex flex-col min-w-0 bg-gray-950/50">
+                        <header className="h-16 flex items-center justify-between px-6 shrink-0 border-b border-gray-800 bg-gray-950">
+                            <div>
+                                <h1 className="text-xl font-bold bg-linear-to-r from-blue-400 to-purple-500 bg-clip-text text-transparent">
+                                    Image Utility
+                                </h1>
+                            </div>
+                            <div>
+                                <span className="text-sm text-gray-100 max-w-[20char] whitespace-nowrap text-ellipsis">{uploadedFile.name}</span>
+                                <span className="text-sm text-gray-100">( {formatSize(uploadedFile.size)} )</span>
+                            </div>
+                            <button 
+                                onClick={() => {
+                                    setUploadedFile(null);
+                                    setConfig(prev => ({ ...prev, resize: { ...prev.resize, width: 0, height: 0 } }));
+                                }}
+                                className="text-sm text-gray-100 hover:text-white bg-gray-600 transition-colors px-3 py-1.5 rounded-md hover:bg-gray-800"
+                            >
+                                Start Over
+                            </button>
+                        </header>
+                        
+                        <div className="flex-1 overflow-hidden p-6 relative">
                             <Preview 
                                 originalFile={uploadedFile} 
                                 processedFile={processedFile}
                                 isProcessing={isProcessing}
                             />
                         </div>
-                        <div className="h-full min-h-0 overflow-hidden">
-                            <Configuration 
-                                config={config} 
-                                onChange={setConfig}
-                                onExport={handleExport}
-                                originalDimensions={originalDimensions}
-                                originalFile={uploadedFile}
-                                processedFile={processedFile}
-                            />
-                        </div>
                     </div>
-                )}
-            </div>
+
+                    {/* Right Panel - Configuration */}
+                    <div className="w-md shrink-0 border-l border-gray-800 bg-gray-900/30 h-full">
+                        <Configuration 
+                            config={config} 
+                            onChange={setConfig}
+                            onExport={handleExport}
+                            originalDimensions={originalDimensions}
+                            originalFile={uploadedFile}
+                            processedFile={processedFile}
+                        />
+                    </div>
+                </div>
+            )}
         </main>
     );
 }
