@@ -7,6 +7,7 @@ import { formatSize } from "../../misc/utils";
 
 export default function ImageCompress() {
     const [uploadedFile, setUploadedFile] = useState<File | null>(null);
+    const [showActualSize, setShowActualSize] = useState(false);
     const [config, setConfig] = useState<ConfigState>({
         resize: {
             enabled: false,
@@ -95,19 +96,32 @@ export default function ImageCompress() {
                                         Image Utility
                                     </h1>
                                 </div>
-                                <div className="flex items-center gap-2 overflow-hidden">
-                                    <span className="text-xs lg:text-sm text-gray-100 truncate max-w-[100px] sm:max-w-[200px]">{uploadedFile.name}</span>
-                                    <span className="text-xs lg:text-sm text-gray-400 whitespace-nowrap">({formatSize(uploadedFile.size)})</span>
+                                <div className="flex items-center gap-4 overflow-hidden">
+                                    <div className="flex items-center gap-2">
+                                        <span className="text-xs lg:text-sm text-gray-100 truncate max-w-[100px] sm:max-w-[200px]">{uploadedFile.name}</span>
+                                        <span className="text-xs lg:text-sm text-gray-400 whitespace-nowrap">({formatSize(uploadedFile.size)})</span>
+                                    </div>
+                                    
+                                    <div className="h-4 w-px bg-gray-800 mx-2"></div>
+
+                                    <button
+                                        onClick={() => setShowActualSize(!showActualSize)}
+                                        className={`text-xs px-2 py-1 rounded border transition-colors ${showActualSize ? 'bg-blue-500/20 border-blue-500 text-blue-400' : 'bg-gray-800 border-gray-700 text-gray-400 hover:text-gray-300'}`}
+                                        title={showActualSize ? "Fit to screen" : "Show actual size"}
+                                    >
+                                        {showActualSize ? "1:1" : "Fit"}
+                                    </button>
+
+                                    <button 
+                                        onClick={() => {
+                                            setUploadedFile(null);
+                                            setConfig(prev => ({ ...prev, resize: { ...prev.resize, width: 0, height: 0 } }));
+                                        }}
+                                        className="text-xs lg:text-sm text-gray-100 hover:text-white bg-gray-800 hover:bg-gray-700 transition-colors px-3 py-1.5 rounded-md shrink-0"
+                                    >
+                                        New
+                                    </button>
                                 </div>
-                                <button 
-                                    onClick={() => {
-                                        setUploadedFile(null);
-                                        setConfig(prev => ({ ...prev, resize: { ...prev.resize, width: 0, height: 0 } }));
-                                    }}
-                                    className="text-xs lg:text-sm text-gray-100 hover:text-white bg-gray-800 hover:bg-gray-700 transition-colors px-3 py-1.5 rounded-md shrink-0 ml-2"
-                                >
-                                    New
-                                </button>
                             </header>
                             
                             <div className="flex-1 overflow-hidden p-4 lg:p-6 relative">
@@ -115,6 +129,7 @@ export default function ImageCompress() {
                                     originalFile={uploadedFile} 
                                     processedFile={processedFile}
                                     isProcessing={isProcessing}
+                                    showActualSize={showActualSize}
                                 />
                             </div>
                         </div>

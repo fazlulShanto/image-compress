@@ -2,9 +2,10 @@ interface PreviewProps {
     originalFile: File | null;
     processedFile: File | null;
     isProcessing: boolean;
+    showActualSize?: boolean;
 }
 
-export default function Preview({ originalFile, processedFile, isProcessing }: PreviewProps) {
+export default function Preview({ originalFile, processedFile, isProcessing, showActualSize = false }: PreviewProps) {
     if (!originalFile) return null;
 
     const formatSize = (bytes: number) => {
@@ -43,7 +44,7 @@ export default function Preview({ originalFile, processedFile, isProcessing }: P
 
             {/* Preview Area - Flex grow to fill remaining space */}
             <div className="flex-1 flex flex-col min-h-0">
-                <div className="flex-1 flex items-center justify-center overflow-hidden relative min-h-0">
+                <div className={`flex-1 flex ${showActualSize ? 'items-start justify-start overflow-auto' : 'items-center justify-center overflow-hidden'} relative min-h-0 bg-gray-900/20 rounded-lg border border-gray-800/50`}>
                     {isProcessing && (
                         <div className="absolute inset-0 bg-black/50 flex items-center justify-center z-10 backdrop-blur-sm">
                             <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-500"></div>
@@ -52,7 +53,7 @@ export default function Preview({ originalFile, processedFile, isProcessing }: P
                     <img 
                         src={processedUrl || originalUrl} 
                         alt="Preview" 
-                        className="w-full h-full object-contain" 
+                        className={`${showActualSize ? 'max-w-none' : 'w-full h-full object-contain'}`}
                     />
                 </div>
             </div>
