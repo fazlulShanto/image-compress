@@ -269,7 +269,7 @@ export default function Configuration({ config, onChange, onExport, originalDime
                                     type="range"
                                     min="0.1"
                                     max="1"
-                                    step="0.02"
+                                    step="0.01"
                                     value={config.compress.quality}
                                     onChange={(e) => handleCompressChange('quality', parseFloat(e.target.value))}
                                     className="w-full h-2 bg-gray-700 rounded-lg appearance-none cursor-pointer accent-blue-500"
@@ -327,10 +327,10 @@ export default function Configuration({ config, onChange, onExport, originalDime
                 </div>
             </div>
 
-            <div className="p-6 border-t border-gray-800 bg-gray-900/50">
+            <div className="p-4 lg:p-6 border-t border-gray-800 bg-gray-900/50">
                 <button
                     onClick={onExport}
-                    className="w-full py-4 bg-blue-600 hover:bg-blue-500 text-white rounded-xl font-semibold shadow-lg shadow-blue-900/20 transition-all active:scale-[0.98] flex items-center justify-center gap-2 shrink-0"
+                    className="w-full py-3 lg:py-4 bg-blue-600 hover:bg-blue-500 text-white rounded-xl font-semibold shadow-lg shadow-blue-900/20 transition-all active:scale-[0.98] flex items-center justify-center gap-2 shrink-0 text-sm lg:text-base"
                 >
                     <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />

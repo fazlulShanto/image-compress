@@ -85,31 +85,31 @@ export default function ImageCompress() {
                     </div>
                 </div>
             ) : (
-                <div className="flex h-full">
+                <div className="flex flex-col lg:flex-row h-full">
                     {/* Left Panel - Header + Preview */}
-                    <div className="flex-1 flex flex-col min-w-0 bg-gray-950/50">
-                        <header className="h-16 flex items-center justify-between px-6 shrink-0 border-b border-gray-800 bg-gray-950">
+                    <div className="flex-1 flex flex-col min-w-0 bg-gray-950/50 h-[40vh] lg:h-auto">
+                        <header className="h-16 flex items-center justify-between px-4 lg:px-6 shrink-0 border-b border-gray-800 bg-gray-950">
                             <div>
-                                <h1 className="text-xl font-bold bg-linear-to-r from-blue-400 to-purple-500 bg-clip-text text-transparent">
+                                <h1 className="text-lg lg:text-xl font-bold bg-linear-to-r from-blue-400 to-purple-500 bg-clip-text text-transparent hidden sm:block">
                                     Image Utility
                                 </h1>
                             </div>
-                            <div>
-                                <span className="text-sm text-gray-100 max-w-[20char] whitespace-nowrap text-ellipsis">{uploadedFile.name}</span>
-                                <span className="text-sm text-gray-100">( {formatSize(uploadedFile.size)} )</span>
+                            <div className="flex items-center gap-2 overflow-hidden">
+                                <span className="text-xs lg:text-sm text-gray-100 truncate max-w-[100px] sm:max-w-[200px]">{uploadedFile.name}</span>
+                                <span className="text-xs lg:text-sm text-gray-400 whitespace-nowrap">({formatSize(uploadedFile.size)})</span>
                             </div>
                             <button 
                                 onClick={() => {
                                     setUploadedFile(null);
                                     setConfig(prev => ({ ...prev, resize: { ...prev.resize, width: 0, height: 0 } }));
                                 }}
-                                className="text-sm text-gray-100 hover:text-white bg-gray-600 transition-colors px-3 py-1.5 rounded-md hover:bg-gray-800"
+                                className="text-xs lg:text-sm text-gray-100 hover:text-white bg-gray-800 hover:bg-gray-700 transition-colors px-3 py-1.5 rounded-md shrink-0 ml-2"
                             >
-                                Start Over
+                                New
                             </button>
                         </header>
                         
-                        <div className="flex-1 overflow-hidden p-6 relative">
+                        <div className="flex-1 overflow-hidden p-4 lg:p-6 relative">
                             <Preview 
                                 originalFile={uploadedFile} 
                                 processedFile={processedFile}
@@ -119,7 +119,7 @@ export default function ImageCompress() {
                     </div>
 
                     {/* Right Panel - Configuration */}
-                    <div className="w-md shrink-0 border-l border-gray-800 bg-gray-900/30 h-full">
+                    <div className="w-full lg:w-md shrink-0 border-t lg:border-t-0 lg:border-l border-gray-800 bg-gray-900/30 flex-1 lg:flex-none lg:h-full min-h-0">
                         <Configuration 
                             config={config} 
                             onChange={setConfig}
